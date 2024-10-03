@@ -1,13 +1,15 @@
 # Melakukan EDA (Exploratory Data Analysis) menggunakan DataSet dari Kaggle dengan bahasa pemrograman Python.
-Nama : Delyana Ika Wardani
+Nama  : Delyana Ika Wardani
+
 Kelas : DS-03-01
-NIM : 1206230015
+
+NIM   : 1206230015
+***
 
 **[DataSet Kaggle](-d abdulszz/spotify-most-streamed-songs)**
 
+[CSV_Spotify](https://shorturl.at/aYqNI)
 ***
-
-
 ## 1. Melakukan _Load Data_ : 
 ```python
 import pandas as pd
