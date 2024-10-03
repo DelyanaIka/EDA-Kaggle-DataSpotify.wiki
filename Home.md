@@ -68,11 +68,13 @@ plt.title('Boxplot of Selected Song Characteristics')
 plt.xticks(rotation=45)
 plt.show()
 ```
-### Beberapa karakteristik seperti _danceability, valence,_ dan _energy_ memiliki distribusi yang cukup merata, dengan median yang berada di sekitar tengah kotak. 
+![image](https://github.com/user-attachments/assets/e6c14d6b-f266-4bb3-aa14-8b1721639ead)
 
-### Karakteristik _acousticness_ dan _instrumentalness_ memiliki distribusi yang lebih condong ke nilai yang lebih rendah. 
+* Beberapa karakteristik seperti _danceability, valence,_ dan _energy_ memiliki distribusi yang cukup merata, dengan median yang berada di sekitar tengah kotak. 
 
-### Karakteristik _liveness_ dan _speechiness_ memiliki banyak _outlier_, yang berarti ada beberapa lagu dengan nilai yang sangat tinggi untuk karakteristik ini dibandingkan dengan lagu lainnya.
+* Karakteristik _acousticness_ dan _instrumentalness_ memiliki distribusi yang lebih condong ke nilai yang lebih rendah. 
+
+* Karakteristik _liveness_ dan _speechiness_ memiliki banyak _outlier_, yang berarti ada beberapa lagu dengan nilai yang sangat tinggi untuk karakteristik ini dibandingkan dengan lagu lainnya.
 
 ```python
 # Mendeteksi outlier dengan shortcut menggunakan IQR tanpa align
@@ -130,6 +132,8 @@ plt.title('Boxplot of Selected Song Characteristics')
 plt.xticks(rotation=45)
 plt.show()
 ```
+![image](https://github.com/user-attachments/assets/d8be3ce1-83f1-41a5-91a6-113e591cff1f)
+
 * _Whiskers_ : Garis-garis yang memanjang dari kotak (_whiskers_) kemungkinan akan lebih pendek. Ini menunjukkan bahwa rentang data yang masih dianggap normal menjadi lebih sempit setelah _outlier_ dihilangkan. 
 
 * _Outlier_ : Titik-titik yang sebelumnya berada di luar _whiskers_ (_outlier_) seharusnya sudah tidak ada lagi atau jumlahnya berkurang drastis. 
@@ -185,3 +189,4 @@ sns.heatmap(correlation_matrix, annot=True, cmap='coolwarm', linewidths=0.5)
 plt.title('Matriks Korelasi')
 plt.show()
 ```
+![image](https://github.com/user-attachments/assets/e7e36951-3dc4-4241-8162-e3fb6f4ae2af)
