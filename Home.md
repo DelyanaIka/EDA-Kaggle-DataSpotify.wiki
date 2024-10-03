@@ -68,11 +68,11 @@ plt.title('Boxplot of Selected Song Characteristics')
 plt.xticks(rotation=45)
 plt.show()
 ```
-Beberapa karakteristik seperti _danceability, valence,_ dan _energy_ memiliki distribusi yang cukup merata, dengan median yang berada di sekitar tengah kotak. 
+### Beberapa karakteristik seperti _danceability, valence,_ dan _energy_ memiliki distribusi yang cukup merata, dengan median yang berada di sekitar tengah kotak. 
 
-Karakteristik _acousticness_ dan _instrumentalness_ memiliki distribusi yang lebih condong ke nilai yang lebih rendah. 
+### Karakteristik _acousticness_ dan _instrumentalness_ memiliki distribusi yang lebih condong ke nilai yang lebih rendah. 
 
-Karakteristik _liveness_ dan _speechiness_ memiliki banyak _outlier_, yang berarti ada beberapa lagu dengan nilai yang sangat tinggi untuk karakteristik ini dibandingkan dengan lagu lainnya.
+### Karakteristik _liveness_ dan _speechiness_ memiliki banyak _outlier_, yang berarti ada beberapa lagu dengan nilai yang sangat tinggi untuk karakteristik ini dibandingkan dengan lagu lainnya.
 
 ```python
 # Mendeteksi outlier dengan shortcut menggunakan IQR tanpa align
@@ -130,11 +130,11 @@ plt.title('Boxplot of Selected Song Characteristics')
 plt.xticks(rotation=45)
 plt.show()
 ```
-_Whiskers_ : Garis-garis yang memanjang dari kotak (_whiskers_) kemungkinan akan lebih pendek. Ini menunjukkan bahwa rentang data yang masih dianggap normal menjadi lebih sempit setelah _outlier_ dihilangkan. 
+* _Whiskers_ : Garis-garis yang memanjang dari kotak (_whiskers_) kemungkinan akan lebih pendek. Ini menunjukkan bahwa rentang data yang masih dianggap normal menjadi lebih sempit setelah _outlier_ dihilangkan. 
 
-_Outlier_ : Titik-titik yang sebelumnya berada di luar _whiskers_ (_outlier_) seharusnya sudah tidak ada lagi atau jumlahnya berkurang drastis. 
+* _Outlier_ : Titik-titik yang sebelumnya berada di luar _whiskers_ (_outlier_) seharusnya sudah tidak ada lagi atau jumlahnya berkurang drastis. 
 
-Kotak : Kotak yang merepresentasikan 50% data mungkin akan sedikit bergeser posisinya, terutama jika _outlier_ yang dihilangkan memiliki pengaruh yang cukup besar terhadap nilai tengah (median).
+* Kotak : Kotak yang merepresentasikan 50% data mungkin akan sedikit bergeser posisinya, terutama jika _outlier_ yang dihilangkan memiliki pengaruh yang cukup besar terhadap nilai tengah (median).
 
 ## 10. Melakukan korelasi pada data : 
 ```python
@@ -144,34 +144,34 @@ df_filtered_cleaned
 correlation_matrix = df_filtered_cleaned.corr()
 correlation_matrix
 ```
-Untuk danceability_% : 
+### Untuk danceability_% : 
 * Korelasi positif dengan valence_% (0.39): Semakin tinggi nilai danceability, semakin tinggi juga valence. Ini menunjukkan bahwa lagu-lagu yang lebih mudah untuk dinari cenderung lebih ceria atau positif.
 * Korelasi negatif dengan acousticness_% (-0.25): Ini menunjukkan bahwa lagu-lagu dengan danceability tinggi cenderung memiliki akustik yang lebih rendah, mungkin karena lagu-lagu yang lebih elektronik atau dengan ritme yang lebih kuat.
 * Korelasi sangat lemah dengan liveness_% (-0.07): Tidak ada hubungan yang signifikan antara danceability dan liveness.
 
-Untuk valence_% : 
+### Untuk valence_% : 
 * Korelasi positif dengan danceability_% (0.39): Sama seperti di atas, ini menunjukkan bahwa lagu-lagu yang lebih ceria juga lebih mudah untuk dinari.
 * Korelasi positif dengan energy_% (0.35): Lagu yang lebih ceria juga cenderung memiliki energi yang lebih tinggi, menunjukkan bahwa lagu-lagu dengan nuansa positif mungkin juga lebih energik.
 * Korelasi sangat lemah dengan acousticness_% (-0.07): Tidak ada hubungan yang signifikan antara valence dan acousticness.
 
-Untuk energy_% : 
+### Untuk energy_% : 
 * Korelasi positif dengan valence_% (0.35) dan danceability_% (0.19): Ini menunjukkan bahwa lagu-lagu yang lebih energik juga cenderung ceria dan dapat dinari.
 * Korelasi negatif dengan acousticness_% (-0.58): Lagu yang lebih energik biasanya memiliki nilai akustik yang lebih rendah, mungkin karena lebih banyak menggunakan instrumen elektronik atau ritme yang lebih kuat.
 * Korelasi positif yang lemah dengan liveness_% (0.08): Tidak ada hubungan yang signifikan antara energi dan liveness.
 
-Untuk acousticness_% : 
+### Untuk acousticness_% : 
 * Korelasi negatif dengan energy_% (-0.58): Seperti yang disebutkan, lagu-lagu yang lebih akustik cenderung kurang energik.
 * Korelasi negatif dengan danceability_% (-0.25): Lagu-lagu yang lebih akustik juga cenderung kurang mudah untuk dinari.
 * Korelasi negatif dengan liveness_% (-0.05): Tidak ada hubungan yang signifikan antara acousticness dan liveness.
 
-Untuk instrumentalness_% : 
+### Untuk instrumentalness_% : 
 * Semua nilai NaN: Ini menunjukkan bahwa tidak ada data yang tersedia untuk kolom ini. Artinya, tidak ada informasi yang dapat digunakan untuk menganalisis hubungan antara instrumentalness dan fitur lainnya.
 
-Untuk liveness_% : 
+### Untuk liveness_% : 
 * Korelasi positif yang sangat lemah dengan speechiness_% (0.09): Ini menunjukkan bahwa lagu-lagu dengan lebih banyak elemen liveness (kemiripan dengan penampilan langsung) cenderung memiliki lebih banyak elemen berbicara, meskipun hubungan ini tidak signifikan.
 * Korelasi negatif dengan danceability_% (-0.07): Tidak ada hubungan yang signifikan antara liveness dan danceability.
 
-Untuk speechiness_% : 
+### Untuk speechiness_% : 
 * Korelasi positif yang lemah dengan danceability_% (0.23): Lagu-lagu yang lebih memiliki elemen berbicara cenderung lebih dapat dinari, meskipun tidak signifikan.
 * Korelasi positif yang sangat lemah dengan liveness_% (0.09): Ini menunjukkan bahwa lagu-lagu dengan lebih banyak elemen berbicara memiliki sedikit kecenderungan untuk memiliki elemen liveness.
 
