@@ -1,0 +1,1269 @@
+# Definisi Machine Learning
+**Machine learning** merupakan salah satu bidang pada kecerdasan buatan (AI) di mana komputer diajari untuk mempelajari dan membuat keputusan atau prediksi berdasarkan data. Komputer menggunakan algoritma untuk menemukan pola dalam data dan mempelajarinya.
+# Tipe Algoritma Machine Learning 
+* Regresi : Supervised learning untuk prediksi nilai kontinu
+***
+Nama : Delyana Ika Wardani
+
+Kelas : DS-03-01
+
+NIM : 1206230015
+***
+[DataCO2.csv](https://github.com/user-attachments/files/17588075/DataCO2.csv)
+# Mengerjakan soal No. 6-8 terkait data CO2
+## 6. Download DataCO2.csv, lakukan eksplorasi data dan preprocessing yang menurut anda diperlukan
+### Melakukan import library
+```python
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+from scipy import stats
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score, mean_absolute_error
+```
+### Memasukkan data CO2 menggunakan pandas untuk read data format CSV
+```python
+df = pd.read_csv("C:/Users/delya/Downloads/DataCO2.csv")
+df
+```
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Nama</th>
+      <th>Model</th>
+      <th>Volume</th>
+      <th>Bobot</th>
+      <th>CO2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Toyoty</td>
+      <td>Aygo</td>
+      <td>1000</td>
+      <td>790</td>
+      <td>99</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Mitsubishi</td>
+      <td>Space Star</td>
+      <td>1200</td>
+      <td>1160</td>
+      <td>95</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Skoda</td>
+      <td>Citigo</td>
+      <td>1000</td>
+      <td>929</td>
+      <td>95</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Fiat</td>
+      <td>500</td>
+      <td>900</td>
+      <td>865</td>
+      <td>90</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Mini</td>
+      <td>Cooper</td>
+      <td>1500</td>
+      <td>1140</td>
+      <td>105</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>VW</td>
+      <td>Up!</td>
+      <td>1000</td>
+      <td>929</td>
+      <td>105</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Skoda</td>
+      <td>Fabia</td>
+      <td>1400</td>
+      <td>1109</td>
+      <td>90</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Mercedes</td>
+      <td>A-Class</td>
+      <td>1500</td>
+      <td>1365</td>
+      <td>92</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>Ford</td>
+      <td>Fiesta</td>
+      <td>1500</td>
+      <td>1112</td>
+      <td>98</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>Audi</td>
+      <td>A1</td>
+      <td>1600</td>
+      <td>1150</td>
+      <td>99</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>Hyundai</td>
+      <td>I20</td>
+      <td>1100</td>
+      <td>980</td>
+      <td>99</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>Suzuki</td>
+      <td>Swift</td>
+      <td>1300</td>
+      <td>990</td>
+      <td>101</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>Ford</td>
+      <td>Fiesta</td>
+      <td>1000</td>
+      <td>1112</td>
+      <td>99</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>Honda</td>
+      <td>Civic</td>
+      <td>1600</td>
+      <td>1252</td>
+      <td>94</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>Hundai</td>
+      <td>I30</td>
+      <td>1600</td>
+      <td>1326</td>
+      <td>97</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>Opel</td>
+      <td>Astra</td>
+      <td>1600</td>
+      <td>1330</td>
+      <td>97</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>BMW</td>
+      <td>1</td>
+      <td>1600</td>
+      <td>1365</td>
+      <td>99</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>Mazda</td>
+      <td>3</td>
+      <td>2200</td>
+      <td>1280</td>
+      <td>104</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>Skoda</td>
+      <td>Rapid</td>
+      <td>1600</td>
+      <td>1119</td>
+      <td>104</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>Ford</td>
+      <td>Focus</td>
+      <td>2000</td>
+      <td>1328</td>
+      <td>105</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>Ford</td>
+      <td>Mondeo</td>
+      <td>1600</td>
+      <td>1584</td>
+      <td>94</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>Opel</td>
+      <td>Insignia</td>
+      <td>2000</td>
+      <td>1428</td>
+      <td>99</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>Mercedes</td>
+      <td>C-Class</td>
+      <td>2100</td>
+      <td>1365</td>
+      <td>99</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>Skoda</td>
+      <td>Octavia</td>
+      <td>1600</td>
+      <td>1415</td>
+      <td>99</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>Volvo</td>
+      <td>S60</td>
+      <td>2000</td>
+      <td>1415</td>
+      <td>99</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>Mercedes</td>
+      <td>CLA</td>
+      <td>1500</td>
+      <td>1465</td>
+      <td>102</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>Audi</td>
+      <td>A4</td>
+      <td>2000</td>
+      <td>1490</td>
+      <td>104</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>Audi</td>
+      <td>A6</td>
+      <td>2000</td>
+      <td>1725</td>
+      <td>114</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>Volvo</td>
+      <td>V70</td>
+      <td>1600</td>
+      <td>1523</td>
+      <td>109</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>BMW</td>
+      <td>5</td>
+      <td>2000</td>
+      <td>1705</td>
+      <td>114</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>Mercedes</td>
+      <td>E-Class</td>
+      <td>2100</td>
+      <td>1605</td>
+      <td>115</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>Volvo</td>
+      <td>XC70</td>
+      <td>2000</td>
+      <td>1746</td>
+      <td>117</td>
+    </tr>
+    <tr>
+      <th>32</th>
+      <td>Ford</td>
+      <td>B-Max</td>
+      <td>1600</td>
+      <td>1235</td>
+      <td>104</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>BMW</td>
+      <td>216</td>
+      <td>1600</td>
+      <td>1390</td>
+      <td>108</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>Opel</td>
+      <td>Zafira</td>
+      <td>1600</td>
+      <td>1405</td>
+      <td>109</td>
+    </tr>
+    <tr>
+      <th>35</th>
+      <td>Mercedes</td>
+      <td>SLK</td>
+      <td>2500</td>
+      <td>1395</td>
+      <td>120</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Melakukan import LabelEncoder
+```python
+from sklearn.preprocessing import LabelEncoder
+label_encoder = LabelEncoder()
+```
+### Melakukan encoder pada kolom nama dan model
+```python
+df['nama'] = label_encoder.fit_transform(df['Nama'])
+df['model'] = label_encoder.fit_transform(df['Model'])
+df
+```
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Nama</th>
+      <th>Model</th>
+      <th>Volume</th>
+      <th>Bobot</th>
+      <th>CO2</th>
+      <th>nama</th>
+      <th>model</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Toyoty</td>
+      <td>Aygo</td>
+      <td>1000</td>
+      <td>790</td>
+      <td>99</td>
+      <td>14</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Mitsubishi</td>
+      <td>Space Star</td>
+      <td>1200</td>
+      <td>1160</td>
+      <td>95</td>
+      <td>10</td>
+      <td>29</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Skoda</td>
+      <td>Citigo</td>
+      <td>1000</td>
+      <td>929</td>
+      <td>95</td>
+      <td>12</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Fiat</td>
+      <td>500</td>
+      <td>900</td>
+      <td>865</td>
+      <td>90</td>
+      <td>2</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Mini</td>
+      <td>Cooper</td>
+      <td>1500</td>
+      <td>1140</td>
+      <td>105</td>
+      <td>9</td>
+      <td>16</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>VW</td>
+      <td>Up!</td>
+      <td>1000</td>
+      <td>929</td>
+      <td>105</td>
+      <td>15</td>
+      <td>31</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Skoda</td>
+      <td>Fabia</td>
+      <td>1400</td>
+      <td>1109</td>
+      <td>90</td>
+      <td>12</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Mercedes</td>
+      <td>A-Class</td>
+      <td>1500</td>
+      <td>1365</td>
+      <td>92</td>
+      <td>8</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>Ford</td>
+      <td>Fiesta</td>
+      <td>1500</td>
+      <td>1112</td>
+      <td>98</td>
+      <td>3</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>Audi</td>
+      <td>A1</td>
+      <td>1600</td>
+      <td>1150</td>
+      <td>99</td>
+      <td>0</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>Hyundai</td>
+      <td>I20</td>
+      <td>1100</td>
+      <td>980</td>
+      <td>99</td>
+      <td>6</td>
+      <td>21</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>Suzuki</td>
+      <td>Swift</td>
+      <td>1300</td>
+      <td>990</td>
+      <td>101</td>
+      <td>13</td>
+      <td>30</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>Ford</td>
+      <td>Fiesta</td>
+      <td>1000</td>
+      <td>1112</td>
+      <td>99</td>
+      <td>3</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>Honda</td>
+      <td>Civic</td>
+      <td>1600</td>
+      <td>1252</td>
+      <td>94</td>
+      <td>4</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>Hundai</td>
+      <td>I30</td>
+      <td>1600</td>
+      <td>1326</td>
+      <td>97</td>
+      <td>5</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>Opel</td>
+      <td>Astra</td>
+      <td>1600</td>
+      <td>1330</td>
+      <td>97</td>
+      <td>11</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>BMW</td>
+      <td>1</td>
+      <td>1600</td>
+      <td>1365</td>
+      <td>99</td>
+      <td>1</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>Mazda</td>
+      <td>3</td>
+      <td>2200</td>
+      <td>1280</td>
+      <td>104</td>
+      <td>7</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>Skoda</td>
+      <td>Rapid</td>
+      <td>1600</td>
+      <td>1119</td>
+      <td>104</td>
+      <td>12</td>
+      <td>26</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>Ford</td>
+      <td>Focus</td>
+      <td>2000</td>
+      <td>1328</td>
+      <td>105</td>
+      <td>3</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>Ford</td>
+      <td>Mondeo</td>
+      <td>1600</td>
+      <td>1584</td>
+      <td>94</td>
+      <td>3</td>
+      <td>24</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>Opel</td>
+      <td>Insignia</td>
+      <td>2000</td>
+      <td>1428</td>
+      <td>99</td>
+      <td>11</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>Mercedes</td>
+      <td>C-Class</td>
+      <td>2100</td>
+      <td>1365</td>
+      <td>99</td>
+      <td>8</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>Skoda</td>
+      <td>Octavia</td>
+      <td>1600</td>
+      <td>1415</td>
+      <td>99</td>
+      <td>12</td>
+      <td>25</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>Volvo</td>
+      <td>S60</td>
+      <td>2000</td>
+      <td>1415</td>
+      <td>99</td>
+      <td>16</td>
+      <td>27</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>Mercedes</td>
+      <td>CLA</td>
+      <td>1500</td>
+      <td>1465</td>
+      <td>102</td>
+      <td>8</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>Audi</td>
+      <td>A4</td>
+      <td>2000</td>
+      <td>1490</td>
+      <td>104</td>
+      <td>0</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>Audi</td>
+      <td>A6</td>
+      <td>2000</td>
+      <td>1725</td>
+      <td>114</td>
+      <td>0</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>Volvo</td>
+      <td>V70</td>
+      <td>1600</td>
+      <td>1523</td>
+      <td>109</td>
+      <td>16</td>
+      <td>32</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>BMW</td>
+      <td>5</td>
+      <td>2000</td>
+      <td>1705</td>
+      <td>114</td>
+      <td>1</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>Mercedes</td>
+      <td>E-Class</td>
+      <td>2100</td>
+      <td>1605</td>
+      <td>115</td>
+      <td>8</td>
+      <td>17</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>Volvo</td>
+      <td>XC70</td>
+      <td>2000</td>
+      <td>1746</td>
+      <td>117</td>
+      <td>16</td>
+      <td>33</td>
+    </tr>
+    <tr>
+      <th>32</th>
+      <td>Ford</td>
+      <td>B-Max</td>
+      <td>1600</td>
+      <td>1235</td>
+      <td>104</td>
+      <td>3</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>BMW</td>
+      <td>216</td>
+      <td>1600</td>
+      <td>1390</td>
+      <td>108</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>Opel</td>
+      <td>Zafira</td>
+      <td>1600</td>
+      <td>1405</td>
+      <td>109</td>
+      <td>11</td>
+      <td>34</td>
+    </tr>
+    <tr>
+      <th>35</th>
+      <td>Mercedes</td>
+      <td>SLK</td>
+      <td>2500</td>
+      <td>1395</td>
+      <td>120</td>
+      <td>8</td>
+      <td>28</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+## 7. Apakah ada tipe data non numerik pada DataCO2.csv? Dan apakah ada yang bersifat nominal/ordinal? Jika ada sebutkan kolom mana saja, jika tidak jelaskan mengapa
+### Melakukan cek tipedata setiap kolomnya
+```python
+df.info()
+```
+![image](https://github.com/user-attachments/assets/eddedf65-026d-4204-8304-90e3820fe069)
+* Kolom tipe data non numerik : 'Nama' dan 'Model' 
+* Sifat tipe data non numerik tersebut adalah **nominal** dimana "Nama" adalah nama kendaraan yang unik dan "Model" mungkin merujuk pada tipe atau versi produk tertentu. Kedua kolom ini tidak memiliki nilai numerik atau urutan alami yang bisa dibandingkan.
+* Untuk kolom tipe data numerik : 'Volume', 'Bobot', dan 'CO2'
+
+## 8. Buatlah model regresi menggunakan metode yang paling tepat menurut anda
+* Multiple Linear Regression
+```python
+X = np.array([df['Volume'], df['Bobot']]).T
+y = np.array(df['CO2'])
+
+# Membagi dataset
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Membuat model regresi linear
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Prediksi pada data uji
+y_pred_test = model.predict(X_test)
+
+# Evaluasi model
+mse = mean_squared_error(y_test, y_pred_test)
+rmse = np.sqrt(mse)
+mae = mean_absolute_error(y_test, y_pred_test)
+r2 = r2_score(y_test, y_pred_test)
+
+print("MSE:", mse)
+print("RMSE:", rmse)
+print("MAE:", mae)
+print("R-squared:", r2)
+
+# Visualisasi
+plt.scatter(X_test[:, 0], y_test, color='blue', label='Data Asli')
+plt.scatter(X_test[:, 0], y_pred_test, color='red', label='Prediksi')
+plt.title('Analisis Regresi : Hubungan antara Volume, Bobot, dan Emisi CO2')
+plt.xlabel('Volume, Bobot')
+plt.ylabel('Emisi CO2')
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/36296c77-6c8e-49fc-9386-dc68eb9d5414)
+* Persiapan Data untuk Prediksi Emisi CO2 Menggunakan Train-Test Split
+```python
+x = df[['Volume', 'Bobot', 'nama', 'model']]
+y = df['CO2']
+x_train, X_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=42)
+```
+* Model regresi non linear **fungsi cubic**
+```python
+poly = PolynomialFeatures(degree=3)
+x_poly = poly.fit_transform(x)
+model_linear.fit(x_poly, y)
+pred = model_linear.predict(x_poly)
+print('Koefisien (Parameter) : ', model_linear.coef_)
+print('Intercept (Konstanta) : ', model_linear.intercept_)
+df['cubic'] = pred
+```
+* Model regresi non linear **fungsi sigmoid**
+```python
+model_linear.fit(x, y)
+predictions = model_linear.predict(x)
+df['sigmoid'] = predictions
+df
+```
+* Maka tampilan df 
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Nama</th>
+      <th>Model</th>
+      <th>Volume</th>
+      <th>Bobot</th>
+      <th>CO2</th>
+      <th>nama</th>
+      <th>model</th>
+      <th>cubic</th>
+      <th>sigmoid</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Toyoty</td>
+      <td>Aygo</td>
+      <td>1000</td>
+      <td>790</td>
+      <td>99</td>
+      <td>14</td>
+      <td>10</td>
+      <td>99.011415</td>
+      <td>92.273189</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Mitsubishi</td>
+      <td>Space Star</td>
+      <td>1200</td>
+      <td>1160</td>
+      <td>95</td>
+      <td>10</td>
+      <td>29</td>
+      <td>94.674590</td>
+      <td>99.506629</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Skoda</td>
+      <td>Citigo</td>
+      <td>1000</td>
+      <td>929</td>
+      <td>95</td>
+      <td>12</td>
+      <td>14</td>
+      <td>95.106775</td>
+      <td>93.911272</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Fiat</td>
+      <td>500</td>
+      <td>900</td>
+      <td>865</td>
+      <td>90</td>
+      <td>2</td>
+      <td>4</td>
+      <td>90.159313</td>
+      <td>91.399984</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Mini</td>
+      <td>Cooper</td>
+      <td>1500</td>
+      <td>1140</td>
+      <td>105</td>
+      <td>9</td>
+      <td>16</td>
+      <td>105.837597</td>
+      <td>99.855933</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>VW</td>
+      <td>Up!</td>
+      <td>1000</td>
+      <td>929</td>
+      <td>105</td>
+      <td>15</td>
+      <td>31</td>
+      <td>104.694140</td>
+      <td>96.427101</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Skoda</td>
+      <td>Fabia</td>
+      <td>1400</td>
+      <td>1109</td>
+      <td>90</td>
+      <td>12</td>
+      <td>18</td>
+      <td>89.379568</td>
+      <td>99.044748</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Mercedes</td>
+      <td>A-Class</td>
+      <td>1500</td>
+      <td>1365</td>
+      <td>92</td>
+      <td>8</td>
+      <td>5</td>
+      <td>91.914193</td>
+      <td>99.771749</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>Ford</td>
+      <td>Fiesta</td>
+      <td>1500</td>
+      <td>1112</td>
+      <td>98</td>
+      <td>3</td>
+      <td>19</td>
+      <td>97.890911</td>
+      <td>100.288144</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>Audi</td>
+      <td>A1</td>
+      <td>1600</td>
+      <td>1150</td>
+      <td>99</td>
+      <td>0</td>
+      <td>6</td>
+      <td>99.624866</td>
+      <td>99.465694</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>Hyundai</td>
+      <td>I20</td>
+      <td>1100</td>
+      <td>980</td>
+      <td>99</td>
+      <td>6</td>
+      <td>21</td>
+      <td>98.964791</td>
+      <td>96.322983</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>Suzuki</td>
+      <td>Swift</td>
+      <td>1300</td>
+      <td>990</td>
+      <td>101</td>
+      <td>13</td>
+      <td>30</td>
+      <td>101.160095</td>
+      <td>99.205232</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>Ford</td>
+      <td>Fiesta</td>
+      <td>1000</td>
+      <td>1112</td>
+      <td>99</td>
+      <td>3</td>
+      <td>19</td>
+      <td>99.149091</td>
+      <td>96.206241</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>Honda</td>
+      <td>Civic</td>
+      <td>1600</td>
+      <td>1252</td>
+      <td>94</td>
+      <td>4</td>
+      <td>15</td>
+      <td>97.019372</td>
+      <td>101.441585</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>Hundai</td>
+      <td>I30</td>
+      <td>1600</td>
+      <td>1326</td>
+      <td>97</td>
+      <td>5</td>
+      <td>22</td>
+      <td>96.748760</td>
+      <td>103.000545</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>Opel</td>
+      <td>Astra</td>
+      <td>1600</td>
+      <td>1330</td>
+      <td>97</td>
+      <td>11</td>
+      <td>9</td>
+      <td>97.030136</td>
+      <td>100.871317</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>BMW</td>
+      <td>1</td>
+      <td>1600</td>
+      <td>1365</td>
+      <td>99</td>
+      <td>1</td>
+      <td>0</td>
+      <td>100.431864</td>
+      <td>100.020240</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>Mazda</td>
+      <td>3</td>
+      <td>2200</td>
+      <td>1280</td>
+      <td>104</td>
+      <td>7</td>
+      <td>2</td>
+      <td>103.916744</td>
+      <td>104.462501</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>Skoda</td>
+      <td>Rapid</td>
+      <td>1600</td>
+      <td>1119</td>
+      <td>104</td>
+      <td>12</td>
+      <td>26</td>
+      <td>103.777672</td>
+      <td>101.970920</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>Ford</td>
+      <td>Focus</td>
+      <td>2000</td>
+      <td>1328</td>
+      <td>105</td>
+      <td>3</td>
+      <td>20</td>
+      <td>104.708168</td>
+      <td>106.030369</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>Ford</td>
+      <td>Mondeo</td>
+      <td>1600</td>
+      <td>1584</td>
+      <td>94</td>
+      <td>3</td>
+      <td>24</td>
+      <td>93.908188</td>
+      <td>105.163170</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>Opel</td>
+      <td>Insignia</td>
+      <td>2000</td>
+      <td>1428</td>
+      <td>99</td>
+      <td>11</td>
+      <td>23</td>
+      <td>98.332939</td>
+      <td>106.962083</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>Mercedes</td>
+      <td>C-Class</td>
+      <td>2100</td>
+      <td>1365</td>
+      <td>99</td>
+      <td>8</td>
+      <td>12</td>
+      <td>99.173009</td>
+      <td>105.740705</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>Skoda</td>
+      <td>Octavia</td>
+      <td>1600</td>
+      <td>1415</td>
+      <td>99</td>
+      <td>12</td>
+      <td>25</td>
+      <td>98.810557</td>
+      <td>103.883620</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>Volvo</td>
+      <td>S60</td>
+      <td>2000</td>
+      <td>1415</td>
+      <td>99</td>
+      <td>16</td>
+      <td>27</td>
+      <td>99.362023</td>
+      <td>107.342548</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>Mercedes</td>
+      <td>CLA</td>
+      <td>1500</td>
+      <td>1465</td>
+      <td>102</td>
+      <td>8</td>
+      <td>13</td>
+      <td>102.262725</td>
+      <td>101.693230</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>Audi</td>
+      <td>A4</td>
+      <td>2000</td>
+      <td>1490</td>
+      <td>104</td>
+      <td>0</td>
+      <td>7</td>
+      <td>104.341424</td>
+      <td>105.256880</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>Audi</td>
+      <td>A6</td>
+      <td>2000</td>
+      <td>1725</td>
+      <td>114</td>
+      <td>0</td>
+      <td>8</td>
+      <td>113.990935</td>
+      <td>107.049794</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>Volvo</td>
+      <td>V70</td>
+      <td>1600</td>
+      <td>1523</td>
+      <td>109</td>
+      <td>16</td>
+      <td>32</td>
+      <td>108.952149</td>
+      <td>105.595476</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>BMW</td>
+      <td>5</td>
+      <td>2000</td>
+      <td>1705</td>
+      <td>114</td>
+      <td>1</td>
+      <td>3</td>
+      <td>113.869748</td>
+      <td>106.117332</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>Mercedes</td>
+      <td>E-Class</td>
+      <td>2100</td>
+      <td>1605</td>
+      <td>115</td>
+      <td>8</td>
+      <td>17</td>
+      <td>114.948331</td>
+      <td>108.180325</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>Volvo</td>
+      <td>XC70</td>
+      <td>2000</td>
+      <td>1746</td>
+      <td>117</td>
+      <td>16</td>
+      <td>33</td>
+      <td>117.109370</td>
+      <td>110.570171</td>
+    </tr>
+    <tr>
+      <th>32</th>
+      <td>Ford</td>
+      <td>B-Max</td>
+      <td>1600</td>
+      <td>1235</td>
+      <td>104</td>
+      <td>3</td>
+      <td>11</td>
+      <td>100.661119</td>
+      <td>100.739262</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>BMW</td>
+      <td>216</td>
+      <td>1600</td>
+      <td>1390</td>
+      <td>108</td>
+      <td>1</td>
+      <td>1</td>
+      <td>106.663913</td>
+      <td>100.347657</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>Opel</td>
+      <td>Zafira</td>
+      <td>1600</td>
+      <td>1405</td>
+      <td>109</td>
+      <td>11</td>
+      <td>34</td>
+      <td>109.356655</td>
+      <td>105.218539</td>
+    </tr>
+    <tr>
+      <th>35</th>
+      <td>Mercedes</td>
+      <td>SLK</td>
+      <td>2500</td>
+      <td>1395</td>
+      <td>120</td>
+      <td>8</td>
+      <td>28</td>
+      <td>120.056853</td>
+      <td>111.662835</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Hasil dari fungsi cubic : 
+
+```python
+print('Cubic')
+print('Mean Absolute Error : ', mean_absolute_error(df['CO2'], df['cubic']))
+print('Mean Squared Error : ', mean_squared_error(df['CO2'], df['cubic']))
+print('RMSE : ', np.sqrt(mean_squared_error(df['CO2'], df['cubic'])))
+print('R2 Score : ', r2_score(df['CO2'], df['cubic']))
+```
+![image](https://github.com/user-attachments/assets/5dab640a-f153-47f2-aa5a-0f15c1564e53)
+### Hasil dari fungsi sigmoid :
+```python
+print('Sigmoid')
+print('Mean Absolute Error : ', mean_absolute_error(df['CO2'], df['sigmoid']))
+print('Mean Squared Error : ', mean_squared_error(df['CO2'], df['sigmoid']))
+print('RMSE : ', np.sqrt(mean_squared_error(df['CO2'], df['sigmoid'])))
+print('R2 Score : ', r2_score(df['CO2'], df['sigmoid']))
+```
+![image](https://github.com/user-attachments/assets/828dbd77-3fb9-461f-ba4c-694a0c4ced69)
+
+### Kesimpulan
+* **Model regresi cubic** memberikan hasil terbaik dalam memprediksi emisi CO2, dengan nilai R-squared yang hampir sempurna (0.99) dan kesalahan yang sangat rendah. Ini menunjukkan bahwa hubungan antara variabel Volume dan Bobot terhadap CO2 bersifat non-linear, sehingga model non-linear (seperti fungsi kubik) lebih cocok dibandingkan model linear atau sigmoid.
