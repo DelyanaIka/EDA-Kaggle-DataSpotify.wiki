@@ -732,7 +732,7 @@ df.info()
 * Untuk kolom tipe data numerik : 'Volume', 'Bobot', dan 'CO2'
 
 ## 8. Buatlah model regresi menggunakan metode yang paling tepat menurut anda
-* Multiple Linear Regression
+### Multiple Linear Regression
 ```python
 X = np.array([df['Volume'], df['Bobot']]).T
 y = np.array(df['CO2'])
